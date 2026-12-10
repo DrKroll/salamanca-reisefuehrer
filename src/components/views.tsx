@@ -16,7 +16,7 @@ export const FILTERS: { id: Filter; label: string }[] = [
   { id: 'gemerkt', label: 'Gemerkt' },
 ];
 
-export const toPin = (s: Station): MapPin => ({ id: s.id, name: s.name, lat: s.lat, lng: s.lng, number: s.number, day: s.day });
+export const toPin = (s: Station): MapPin => ({ id: s.id, name: s.name, lat: s.lat, lng: s.lng, number: s.number, day: s.day, highlight: s.highlight });
 
 export interface StationState {
   visited: (id: string) => boolean;
@@ -306,7 +306,8 @@ export function InfoTab({ headingRef, onReset }: { headingRef: React.Ref<HTMLHea
         <p>
           Kartendaten ©{' '}
           <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, verfügbar unter der Open Database
-          License (ODbL). Kartenkacheln vom OpenStreetMap-Tile-Server gemäß dessen Nutzungsrichtlinie. Stationskoordinaten
+          License (ODbL). Kartenkacheln vom OpenStreetMap-Tile-Server gemäß dessen Nutzungsrichtlinie. Beim Laden der
+          Kartenkacheln wird technisch bedingt Ihre IP-Adresse an die OpenStreetMap Foundation übertragen. Stationskoordinaten
           wurden anhand der OSM-Daten ermittelt und gerundet.
         </p>
       </div>

@@ -261,6 +261,7 @@ describe('Exkurse & Lizenzen', () => {
     expect(screen.getByText(/eigenständig auf Deutsch verfasst/)).toBeInTheDocument();
     expect(screen.getByText(/Open Database License \(ODbL\)/)).toBeInTheDocument();
     expect(screen.getByText(/eigene SVG-Zeichnungen/)).toBeInTheDocument();
+    expect(screen.getByText(/IP-Adresse an die OpenStreetMap Foundation/)).toBeInTheDocument();
     for (const lib of ['Leaflet – BSD-2-Clause-Lizenz', 'React – MIT-Lizenz', 'Vite – MIT-Lizenz']) {
       expect(screen.getByText(lib)).toBeInTheDocument();
     }

@@ -2,17 +2,35 @@
  * - Offline-taugliche App-Shell für den Base-Path dieses Scopes (z. B. /salamanca-reisefuehrer/).
  * - Fremde Origins (u. a. OpenStreetMap-Kacheln) werden NICHT abgefangen – sie laufen unverändert übers Netz.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `salamanca-shell-${VERSION}`;
 const BASE = new URL(self.registration.scope).pathname; // endet auf "/"
 const SHELL = [BASE, `${BASE}index.html`, `${BASE}manifest.webmanifest`, `${BASE}icon.svg`, `${BASE}icon-192.png`];
 
+/** Liest die in index.html referenzierten gehashten Vite-Bundles (./assets/*.js|css) aus. */
+function assetUrlsFromHtml(html) {
+  const urls = new Set();
+  const re = /(?:src|href)\s*=\s*["']([^"']*assets\/[^"']+\.(?:js|css))(?:\?[^"']*)?["']/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const url = new URL(m[1], self.registration.scope);
+    if (url.origin === self.location.origin && url.pathname.startsWith(BASE)) urls.add(url.pathname);
+  }
+  return [...urls];
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting()),
+    (async () => {
+      const cache = await caches.open(CACHE);
+      await cache.addAll(SHELL);
+      // App-Shell offline direkt nach dem Erstbesuch: auch JS/CSS-Bundles vorab cachen.
+      const res = await cache.match(`${BASE}index.html`);
+      const html = res ? await res.text() : '';
+      const assets = assetUrlsFromHtml(html);
+      if (assets.length) await cache.addAll(assets);
+      await self.skipWaiting();
+    })(),
   );
 });
 
@@ -48,7 +66,8 @@ self.addEventListener('fetch', (event) => {
 
   // Statische Assets: Cache-first mit Nachladen (gehashte Dateinamen unter /assets/).
   event.respondWith(
-    caches.match(req).then(
+    // ignoreVary: Vorab gecachte Bundles (ohne Origin-Header) sollen auch crossorigin-Requests bedienen.
+    caches.match(req, { ignoreVary: true }).then(
       (cached) =>
         cached ||
         fetch(req).then((res) => {
