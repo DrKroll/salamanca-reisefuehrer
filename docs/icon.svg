@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Salamanca-Reiseführer">
-  <!-- Eigenes SVG (MIT), stilisierte Kathedralen-Silhouette in Sandstein-Tönen -->
-  <rect width="512" height="512" rx="96" fill="#9a3412"/>
-  <path d="M96 400V260l40-40 40 40v-60l80-90 80 90v60l40-40 40 40v140z" fill="#f5d9a8"/>
-  <path d="M236 400v-70a20 20 0 0 1 40 0v70z" fill="#9a3412"/>
-  <circle cx="256" cy="200" r="22" fill="#9a3412"/>
-  <rect x="80" y="400" width="352" height="20" rx="6" fill="#f5d9a8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="2 Tage Salamanca">
+  <!-- Eigenes SVG (MIT): Universitäts-Karmesin, Sandstein-Fassade mit Kuppel und Jakobsmuschel -->
+  <rect width="512" height="512" rx="104" fill="#8b1e2d"/>
+  <path d="M104 404V250l36-34 36 34V196l80-84 80 84v54l36-34 36 34v154z" fill="#f3e3c3"/>
+  <path d="M216 196a40 40 0 0 1 80 0z" fill="#e3c58f"/>
+  <path d="M256 112V84M244 96h24" stroke="#f3e3c3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M232 404v-62a24 24 0 0 1 48 0v62z" fill="#8b1e2d"/>
+  <g transform="translate(256 262)" fill="#8b1e2d">
+    <path d="M-30 14 0-30 30 14Q0 30-30 14z"/>
+  </g>
+  <g transform="translate(256 262)" stroke="#f3e3c3" stroke-width="5" stroke-linecap="round">
+    <path d="M0-26v34M-15-6-8 14M15-6 8 14"/>
+  </g>
+  <rect x="88" y="404" width="336" height="22" rx="8" fill="#e3c58f"/>
 </svg>

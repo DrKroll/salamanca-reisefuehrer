@@ -3,12 +3,19 @@
   "short_name": "Salamanca",
   "description": "Mobiler 2-Tage-Reiseführer: Musik, Universität, Architektur & Francisco de Salinas.",
   "lang": "de-DE",
+  "dir": "ltr",
+  "id": "/salamanca-reisefuehrer/",
   "start_url": "/salamanca-reisefuehrer/",
   "scope": "/salamanca-reisefuehrer/",
   "display": "standalone",
-  "background_color": "#fffbf5",
-  "theme_color": "#9a3412",
+  "orientation": "portrait",
+  "background_color": "#fbf4e6",
+  "theme_color": "#8b1e2d",
+  "categories": ["travel", "education"],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

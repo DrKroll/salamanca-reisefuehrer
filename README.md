@@ -4,6 +4,27 @@ Mobiler 2-Tage-Reiseführer (PWA) für Salamanca mit den Schwerpunkten **Musik, 
 
 **Live:** https://drkroll.github.io/salamanca-reisefuehrer/
 
+## Funktionen
+
+- **Tag 1 / Tag 2** – 12 Stationen mit eigenständig verfassten Texten, Gehzeiten, Verweildauer, Themen-Tags und „Worauf achten?“-Hinweisen; **Station 5 Francisco de Salinas** als hervorgehobenes Pflicht-Highlight.
+- **Interaktive OSM-Karte** (Leaflet): nummerierte Routen-Pins (eigene HTML-Pins), gestrichelte Routen-Polyline je Tag, Tap auf Pin ↔ Station-Karte, „Auf Karte zeigen“ an jeder Station, Zoom auf aktive Station oder Gesamtroute; Vollbild-Tab mit Tag-1-/Tag-2-/Alle-Umschaltung.
+- **Themenfilter** `Alle`, `Musik`, `Universität & Bildung`, `Architektur`, `Gemerkt`.
+- **Besucht ✓ / Gemerkt ★** lokal im `localStorage` (mit sicherem Fallback) + Fortschritt „x von 12 Stationen“.
+- **4 Exkurse** (Salinas & Musik des Goldenen Zeitalters, Schule von Salamanca, Villamayor-Sandstein & Plateresk, Universität & Vítores) und **Info/Lizenzen-Tab**.
+- **PWA:** `manifest.webmanifest`, `theme-color`, SVG-/PNG-/Apple-Touch-Icons (eigene Grafiken) und ein schlanker Service Worker (`public/sw.js`): offline-taugliche App-Shell im Base-Path `/salamanca-reisefuehrer/`; fremde Origins wie OSM-Kacheln werden **nicht** abgefangen.
+- **Barrierefrei & mobil:** WCAG 2.1 AA (Kontraste, Fokus, Skip-Link, `aria-pressed`/`aria-current`), 320–430 px ohne horizontales Scrollen, Touch-Ziele ≥ 44 px.
+
+## Projektstruktur
+
+| Pfad | Inhalt |
+| --- | --- |
+| `src/data/stations.ts` | 12 Stationen (Texte, Koordinaten, Tags, Gehzeiten) |
+| `src/data/excursions.ts` | 4 Exkurse |
+| `src/components/` | Station-Karte, Ansichten (Tage, Karte, Exkurse, Info), eigene SVG-Illustrationen |
+| `src/MapView.tsx` | Leaflet-/OSM-Karte |
+| `src/storage.ts` | `localStorage`-Hook mit Fallback |
+| `public/sw.js` | Service Worker |
+
 ## Tech-Stack
 
 Vite · React 19 · TypeScript · Tailwind CSS 4 · Leaflet + OpenStreetMap · lucide-react · Vitest + Testing Library (jsdom)
