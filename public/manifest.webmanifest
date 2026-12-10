@@ -1,0 +1,14 @@
+{
+  "name": "2 Tage Salamanca – Reiseführer für Bildungsbürger",
+  "short_name": "Salamanca",
+  "description": "Mobiler 2-Tage-Reiseführer: Musik, Universität, Architektur & Francisco de Salinas.",
+  "lang": "de-DE",
+  "start_url": "/salamanca-reisefuehrer/",
+  "scope": "/salamanca-reisefuehrer/",
+  "display": "standalone",
+  "background_color": "#fffbf5",
+  "theme_color": "#9a3412",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

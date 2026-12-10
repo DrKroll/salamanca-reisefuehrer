@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Salamanca-Reiseführer">
+  <!-- Eigenes SVG (MIT), stilisierte Kathedralen-Silhouette in Sandstein-Tönen -->
+  <rect width="512" height="512" rx="96" fill="#9a3412"/>
+  <path d="M96 400V260l40-40 40 40v-60l80-90 80 90v60l40-40 40 40v140z" fill="#f5d9a8"/>
+  <path d="M236 400v-70a20 20 0 0 1 40 0v70z" fill="#9a3412"/>
+  <circle cx="256" cy="200" r="22" fill="#9a3412"/>
+  <rect x="80" y="400" width="352" height="20" rx="6" fill="#f5d9a8"/>
+</svg>

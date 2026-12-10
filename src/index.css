@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --color-sandstein-50: #fffbf5;
+  --color-sandstein-100: #fbefdc;
+  --color-sandstein-300: #f5d9a8;
+  --color-terrakotta-700: #9a3412;
+  --color-terrakotta-900: #6b2410;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-sandstein-50 text-stone-900 font-sans antialiased; overflow-wrap: break-word; }
+  h1, h2, h3 { @apply font-serif; hyphens: auto; }
+}
